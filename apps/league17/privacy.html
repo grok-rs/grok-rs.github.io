@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>League17 Helper — Privacy Policy</title>
+  <title>League17 — Privacy Policy</title>
   <style>
     body { max-width: 720px; margin: 3rem auto; padding: 0 1.25rem;
       font: 15px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
@@ -12,53 +12,181 @@
     h2 { margin-top: 2em; color: #2a6db5; }
     code { background: #eef3f9; padding: 1px 4px; border-radius: 3px; }
     ul { padding-left: 1.2em; }
+    table { border-collapse: collapse; display: block; overflow-x: auto; }
+    th, td { border: 1px solid #c8d0dc; padding: .4em .6em; text-align: left; vertical-align: top; }
     footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #c8d0dc;
       color: #6b7d90; font-size: 13px; }
   </style>
 </head>
 <body>
-  <h1>League17 Helper — Privacy Policy</h1>
-  <p>This browser extension (<em>League17</em>, Chrome Web Store item
-    <code>fopdncbnfjpecmefpgipmlbeanflfpmg</code>) does not collect,
-    transmit, or sell any personal user data.</p>
-
-  <h2>What the extension stores locally</h2>
-  <ul>
-    <li>UI preferences (panel visibility, log level, overlay toggles)</li>
-    <li>Per-user configuration for optional in-game notifications
-      (Telegram bot token and chat id, ntfy.sh topic) — only when the
-      user explicitly enters them in the extension's Settings pane</li>
-    <li>Aggregated local statistics (counters, timestamps)</li>
-  </ul>
-  <p>All of the above is stored <strong>exclusively on the user's
-    device</strong> via <code>chrome.storage.sync</code> and
-    <code>localStorage</code>. None of it is transmitted to any server
-    operated by the extension author.</p>
-
-  <h2>Third-party services reached only if the user opts in</h2>
-  <ul>
-    <li><code>api.telegram.org</code> — contacted only if the user
-      has entered a Telegram bot token and triggered a notification.</li>
-    <li><code>ntfy.sh</code> — contacted only if the user has entered
-      an ntfy topic and enabled that alert sink.</li>
-  </ul>
-  <p>Both calls are made directly from the user's browser to those
-    services. The extension author does not proxy, intercept, or log
-    them.</p>
-
-  <h2>What the extension never does</h2>
-  <ul>
-    <li>Does not sell or transfer user data to third parties.</li>
-    <li>Does not use or transfer user data for purposes unrelated to
-      the extension's single purpose (a companion overlay for
-      <code>game.league17.ru</code>).</li>
-    <li>Does not use or transfer user data to determine creditworthiness
-      or for lending purposes.</li>
-  </ul>
-
-  <h2>Contact</h2>
+<h1>League17 — Privacy Policy</h1>
+<p><em>Last updated: 2026-12-27</em></p>
+<p>League17 is a browser extension that automates play on the game
+<code>league17.ru</code> (also served at <code>liga.game</code>). It is distributed privately to invited testers.</p>
+<h2>The short version</h2>
+<p>The extension sends the author nothing by itself: no telemetry, no
+analytics. Everything it stores stays in your browser unless <strong>you</strong> turn
+one of the features below on. Alerts and any «Report a problem» file go to
+a destination <strong>you</strong> own. One feature, «Fight records», is off until you
+agree to it and can send your recorded fights to the person who gave you a
+pairing line; it is the only thing that uses a server of the author's.</p>
+<h2>What it accesses</h2>
+<p>The extension's scripts run only on <code>league17.ru</code> and <code>liga.game</code>; the
+browser enforces this through the match patterns in its manifest. It reads
+no page of any other site. The manifest also asks for access to all sites,
+because the browser gives the screenshot function to nobody without it, and
+because sending fight records needs it. So
+the browser would let the background part of the extension reach any
+address; it does so only for the services described below.</p>
+<p>On those domains it reads the game's own page and network responses in
+order to know the state of play: the current fight, your team, your bag,
+your location. It requests a single browser permission, <code>storage</code>.</p>
+<h2>What it stores, and where</h2>
+<p>All of this is local to your browser:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your settings — attack slots, catch rules, healing route, alert preferences</td>
+<td>extension storage</td>
+<td>so they survive a reload</td>
+</tr>
+<tr>
+<td>Kill / catch / drop counts, per day</td>
+<td>the game site's own IndexedDB in your browser, separate for each address of the game</td>
+<td>the statistics panel</td>
+</tr>
+<tr>
+<td>A short log of recent bot decisions</td>
+<td>extension storage; also the game page's <code>localStorage</code>, readable by the game, while you have «Expose diagnostics to the page» switched on</td>
+<td>debugging a misbehaviour</td>
+</tr>
+<tr>
+<td>Opponents you have fought: display name, monsters, attacks, abilities, items, dates and results</td>
+<td>extension storage</td>
+<td>the «Соперники» window</td>
+</tr>
+<tr>
+<td>Recorded fights, <strong>if you agreed to it</strong></td>
+<td>the background worker's own IndexedDB, not readable by the game page</td>
+<td>see «Fight records»</td>
+</tr>
+<tr>
+<td>Telegram bot token and chat id, imgbb key, ntfy topic, <strong>if you set them</strong></td>
+<td>the extension's background worker (its own IndexedDB — not readable by the game page, not synced; the Android app keeps them in its own storage)</td>
+<td>to send you alerts and upload screenshots</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing here is transmitted anywhere by default. There is no analytics,
+no automatic crash reporting to the author, no identifier of any kind.</p>
+<h2>What can leave your browser, and only if you ask</h2>
+<p>Five optional features send data out, none of them until you act:</p>
+<p><strong>Telegram alerts.</strong> If you supply a bot token and chat id, the
+extension sends alert messages to that bot. An alert about a chat or
+private message contains <strong>the text of that message and the name of the
+player who wrote it</strong>. It can also upload a
+diagnostic snapshot when the bot crashes or the game becomes
+unreachable. <strong>That snapshot contains your game session token
+(<code>t_key</code>), your trainer identifiers, and your team data.</strong> It goes to
+your own Telegram bot and nowhere else. Treat the chat as sensitive: a
+session token is enough to act as you in the game. Leave the feature off
+if you do not want that.</p>
+<p><strong>ntfy alerts.</strong> If you supply a topic name, alert messages are sent to
+<code>https://ntfy.sh/&lt;your-topic&gt;</code>. Anyone who knows a topic name can read
+it, so pick an unguessable one. These messages describe what needs your
+attention. As with Telegram, an alert about a chat or private message
+contains its text and its author's name. They do not include your session
+token.</p>
+<p><strong>Screenshots.</strong> If you supply an imgbb key and take a screenshot with the
+camera button, the picture is uploaded to your account at <code>imgbb.com</code> and
+you get a link. <strong>Anyone who has the link can open it.</strong> The picture shows
+the part of the page you selected, with whatever is on it, such as chat and
+other players' names. Without a key nothing is uploaded.</p>
+<p><strong>Support reports.</strong> The toolbar popup has a «Report a problem»
+button. Only when <strong>you</strong> press it and then Send, the extension uploads a
+diagnostic file to the Telegram chat <strong>you</strong> set in Notifications: your
+settings, the bot's current state and decision log, recent log lines and
+errors, your team, bag and PC as the game shows them, your trainer name,
+and the note you typed. The names of other players can stand in it where
+the game showed them last. Your session token (<code>t_key</code>), Telegram
+credentials and ntfy topic are removed from it, so it is safe to forward
+to whoever helps you. Without Telegram set up, the file is saved to your
+Downloads instead.</p>
+<p><strong>Fight records.</strong> Chrome only; off until you agree in the toolbar popup.
+Recording is done on your device; you choose «only on this device» or
+«send». Sending also needs a pairing line, which the owner of the battle
+engine gives to one person at a time. Without one nothing is sent.</p>
+<ul>
+<li><em>What is written:</em> your own fights against trainers (and wild ones, if
+you switch that on), round by round: the battle log, monsters, health,
+attacks, abilities, items, weather, your team with its exact stats, the
+battle items in your bag, whether you or the auto-fight pressed, the
+result, the day, and the versions of the game and the extension.</li>
+<li><em>The opponent's display name is written too</em>, so that it is known who the
+fight was against. That person is not asked.</li>
+<li><em>What is never written:</em> your session token, your name, account numbers,
+the game's numbers of fights and monsters, nicknames of monsters, chat,
+your place in the game, the time of day.</li>
+<li><em>Who can read it:</em> only the person who gave you the pairing line. A record
+is encrypted on your device before it leaves it. The server in between
+(hosted by Vercel, with its database) cannot open it; it sees its size,
+the day and the moment of the sending (often right after the fight), a
+random number of your device, how often you have deleted your records and,
+like every server, your internet address.</li>
+<li><em>What becomes of it:</em> the owner's computer compares the fights with the
+engine. A summary without names goes into the engine's project and is shown
+on its site: the day, a random number for the fight, which of the devices,
+and the numbers of the rounds.</li>
+<li><em>How long, on your device:</em> encrypted records wait for at most 30 days.
+The last record, and those not encrypted (kept «only on this device», or
+before the pairing is confirmed), lie there in readable form until you
+delete them; at 4 MB the recording stops.</li>
+<li><em>How long, on the server:</em> at most 60 days, and up to 3 days after the
+owner has fetched the record. The owner keeps it until they delete it.</li>
+<li><em>«Соперники»:</em> a fight that is recorded is also filed in the extension's
+window of opponents, on your device only: the opponent's name, their
+monsters, attacks, abilities and items, the result and the time. Deleting
+your records leaves that window as it is.</li>
+<li><em>Taking it back:</em> the popup pauses the recording, saves your records as a
+file, and deletes them on your device and on the server, also those sent
+with an earlier pairing line. Without a network the deletion waits and is
+tried again. What the owner has already fetched has to be deleted by the
+owner: ask them.</li>
+</ul>
+<p>These are third-party services with their own privacy policies
+(<a href="https://telegram.org/privacy">Telegram</a>,
+<a href="https://ntfy.sh/docs/privacy/">ntfy</a>,
+<a href="https://imgbb.com/privacy">imgbb</a>). The author has no access to your
+alert chat or topic.</p>
+<h2>What is never collected</h2>
+<p>No personally identifiable information about you, no financial or health
+data, no location, no browsing history, no personal communications from outside
+the game (messages inside it can be part of an alert, see above), and nothing at all from any site other than <code>league17.ru</code> and
+<code>liga.game</code>.</p>
+<p>Your data is never sold, never transferred to third parties beyond the
+channels you configure or agree to yourself, and never used to assess
+creditworthiness.</p>
+<h2>Remote code</h2>
+<p>None. Every line the extension runs ships inside the installed package.
+It does not download, evaluate, or inject any script fetched at runtime.
+Where it needs to trigger the game's own page functions it uses
+<code>postMessage</code>, not code injection.</p>
+<h2>Removing your data</h2>
+<p>Uninstalling the extension removes its stored settings, logs, keys and
+opponents. The daily statistics stay, because they are kept with the game
+site's data: use <em>Reset statistics</em> in the settings panel before you
+uninstall, or clear the site data of each game address you have used. Messages already delivered to your Telegram chat
+or ntfy topic are held by those services — delete them there. If you have
+sent fight records, press «Delete my records» <strong>before</strong> you uninstall:
+afterwards the key that may delete them on the server is gone.</p>
+<h2>Contact</h2>
   <p>Questions or requests: <a href="mailto:kalyuzhni.sergei@gmail.com">kalyuzhni.sergei@gmail.com</a></p>
-
-  <footer>Last updated: 2026-04-13.</footer>
 </body>
 </html>
